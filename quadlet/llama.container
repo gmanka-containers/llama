@@ -19,8 +19,9 @@ Exec=/usr/bin/tini -- \
     exec python/bin/python3 -m serve.server \
     --engine strata \
     --config /data/config/strata.json \
-    --host 127.0.0.1 \
+    --host 0.0.0.0 \
     --port 8081'
+PublishPort=127.0.0.1:8081:8081
 AddDevice=/dev/dri
 AddDevice=/dev/kfd
 SecurityLabelDisable=true
