@@ -1,0 +1,8 @@
+[Build]
+ImageTag=localhost/llama-strata:latest
+SetWorkingDirectory=unit
+File=Containerfile
+Pull=always
+
+[Service]
+TimeoutStartSec=7200

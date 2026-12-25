@@ -1,0 +1,45 @@
+[Container]
+Image=llama.build
+Exec=/usr/bin/tini -- \
+    /bin/sh -c \
+    'python/bin/python3 setup.py \
+    --family deepseek41 \
+    --model GSQ-RCO-IQ1_S \
+    --backend hip \
+    --context 32768 \
+    --parallel 1 \
+    --vision no \
+    --vram-reserve-mib 512 \
+    --data-dir /data/Strata-data \
+    --host 127.0.0.1 \
+    --port 8081 \
+    --yes \
+    --no-browser \
+    --no-start && \
+    exec python/bin/python3 -m serve.server \
+    --engine strata \
+    --config /data/config/strata.json \
+    --host 127.0.0.1 \
+    --port 8081'
+AddDevice=/dev/dri
+AddDevice=/dev/kfd
+SecurityLabelDisable=true
+ImageVolume=ignore
+Volume=%h/.cache/llama:/data/Strata-data:z
+Volume=%h/.cache/llama/comgr:/data/home/.cache/comgr:z
+Volume=%h/.config/llama/strata.json:/data/config/strata.json:z
+Volume=%h/.config/llama/strata:/data/config/strata:z
+Volume=%h/.local/state/llama:/data/state:z
+Volume=%h/.local/state/llama/install:/data/install:z
+Environment=PORT=8081
+Environment=STRATA_CONTROL_INSTALL=1
+Ulimit=memlock=-1:-1
+HealthCmd=/opt/strata/healthcheck.sh
+HealthInterval=30s
+HealthTimeout=8s
+
+[Service]
+Nice=10
+ExecStartPre=mkdir -p %h/.cache/llama/comgr %h/.config/llama/strata %h/.local/state/llama/install
+TimeoutStartSec=7200
+TimeoutStopSec=120

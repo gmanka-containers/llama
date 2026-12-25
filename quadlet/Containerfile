@@ -1,0 +1,10 @@
+FROM ghcr.io/niko1221/strata:latest-rocm-gfx110x
+
+WORKDIR /opt/strata/terminal
+
+RUN rm -rf /opt/strata/components/engine/* /opt/strata/components/shapes/*
+RUN --mount=type=bind,src=build.py,dst=build.py \
+    python/bin/python3 build.py
+
+ENTRYPOINT []
+CMD []

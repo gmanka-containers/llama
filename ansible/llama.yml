@@ -1,0 +1,28 @@
+- name: llama
+  hosts: all
+  gather_facts: true
+  vars:
+    home: "{{ ansible_facts['env']['HOME'] }}"
+    repo_src: '{{ playbook_dir | dirname }}'
+    quadlet_dest: '{{ home }}/.config/containers/systemd/llama/'
+    conf_dest: '{{ home }}/.config/llama'
+  tasks:
+    - name: copy quadlets and configs
+      copy:
+        src: '{{ item.src }}'
+        dest: '{{ item.dest }}'
+      loop:
+        - src: '{{ repo_src }}/quadlet/'
+          dest: '{{ quadlet_dest }}/'
+        - src: '{{ repo_src }}/configs/'
+          dest: '{{ conf_dest }}/'
+    - name: reload systemd units
+      systemd_service:
+        scope: user
+        daemon_reload: true
+    - name: start systemd services
+      tags: start
+      systemd_service:
+        scope: user
+        name: llama.service
+        state: restarted
