@@ -3,12 +3,13 @@ Image=llama.build
 Exec=/usr/bin/tini -- \
     /bin/sh -c \
     'python/bin/python3 setup.py \
-    --family deepseek41 \
-    --model GSQ-RCO-IQ1_S \
+    --family nemochonk \
+    --model GSQ-RCO-IQ2_S \
     --backend hip \
-    --context 32768 \
+    --context 131072 \
     --parallel 1 \
     --vision no \
+    --mtp off \
     --vram-reserve-mib 512 \
     --data-dir /data/Strata-data \
     --host 127.0.0.1 \
@@ -34,6 +35,7 @@ Volume=%h/.local/state/llama:/data/state:z
 Volume=%h/.local/state/llama/install:/data/install:z
 Environment=PORT=8081
 Environment=STRATA_CONTROL_INSTALL=1
+Environment=HSA_CU_MASK=0:0-23
 Ulimit=memlock=-1:-1
 HealthCmd=/opt/strata/healthcheck.sh
 HealthInterval=30s

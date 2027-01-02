@@ -13,5 +13,5 @@ FEED = "https://github.com/Niko1221/Strata/releases/latest/download"
 for folder in ("engine", "shapes"):
     shutil.rmtree(ROOT / "components" / folder, ignore_errors=True)
 
-exe = ensure("dsv41", FEED, hardware=requested_hardware("hip-rx6000"))
+exe = ensure("nemochonk", FEED, hardware=requested_hardware("hip-rx6000"))
 assert exe
