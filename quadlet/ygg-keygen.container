@@ -1,0 +1,12 @@
+[Unit]
+ConditionPathExists=!%h/.config/llama/private.key
+
+[Container]
+Image=ghcr.io/yggdrasil-network/yggdrasil-go:latest
+Entrypoint=/bin/sh
+Volume=%h/.config/llama:/etc/yggdrasil-network:z
+Exec=-c "yggdrasil -genconf | yggdrasil -useconf -exportkey | tee /etc/yggdrasil-network/private.key"
+
+[Service]
+Type=oneshot
+UMask=0077

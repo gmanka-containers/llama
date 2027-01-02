@@ -1,0 +1,14 @@
+[Unit]
+Requires=ygg-keygen.container
+After=ygg-keygen.container
+
+[Container]
+Pod=llama.pod
+StartWithPod=true
+Image=ghcr.io/yggdrasil-network/yggdrasil-go:latest
+Entrypoint=/usr/bin/yggdrasil
+Exec=-useconffile /etc/yggdrasil-network/yggdrasil.conf
+AddCapability=NET_ADMIN
+AddDevice=/dev/net/tun
+SecurityLabelDisable=true
+Volume=%h/.config/llama:/etc/yggdrasil-network:z

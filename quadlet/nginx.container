@@ -1,0 +1,5 @@
+[Container]
+Pod=llama.pod
+StartWithPod=true
+Image=docker.io/library/nginx:stable-alpine
+Volume=%h/.config/llama/nginx.conf:/etc/nginx/conf.d/default.conf:ro,z
